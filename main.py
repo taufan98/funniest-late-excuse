@@ -36,6 +36,12 @@ def main() -> None:
         path = os.path.join(out_dir, "entry.txt")
         with open(path, "w", encoding="utf-8", newline="") as f:
             f.write(line)
+        # Read back and re-validate: the file on disk must be exactly the entry.
+        with open(path, "r", encoding="utf-8", newline="") as f:
+            written = f.read()
+        if written != line:
+            raise ValueError(f"entry.txt in {out_dir} does not match the validated entry")
+        validate_entry(written)
 
 
 if __name__ == "__main__":
